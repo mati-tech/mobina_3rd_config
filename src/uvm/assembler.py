@@ -82,7 +82,17 @@ def main():
     program = parse_source(Path(args.source).read_text(encoding="utf-8"))
     if args.test:
         print_intermediate(program)
-    print(f"Разобрано команд: {len(program)}")
+    from src.uvm.codec import encode_program
+    machine_code = encode_program(program)
+    Path(args.output).write_bytes(machine_code)
+    print(
+        f"Размер двоичного файла: {len(machine_code)} байт"
+    )
+    if args.test:
+        formatted_bytes = ", ".join(
+            f"0x{byte:02X}" for byte in machine_code
+        )
+        print("Байты:", formatted_bytes)
 
 
 if __name__ == "__main__":

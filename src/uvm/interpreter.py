@@ -45,6 +45,14 @@ class VirtualMachine:
         elif name == "STORE":
             source, destination = args
             self.write(destination, self.read(source))
+        elif name == "POPCNT":
+            destination, source = args
+            value = self.read(source)
+            if value < 0:
+                raise ValueError(
+                    "POPCNT принимает неотрицательное значение"
+                )
+            self.write(destination, value.bit_count())
         else:
             raise ValueError(
                 f"Команда {name} ещё не реализована"

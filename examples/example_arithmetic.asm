@@ -1,0 +1,9 @@
+# Пример 1: разные количества единичных битов.
+LOAD_CONST 10, 3
+LOAD_CONST 11, 7
+LOAD_CONST 12, 15
+LOAD_CONST 13, 31
+POPCNT 20, 10
+POPCNT 21, 11
+POPCNT 22, 12
+POPCNT 23, 13
